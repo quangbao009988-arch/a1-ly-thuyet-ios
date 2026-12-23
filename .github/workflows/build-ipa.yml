@@ -1,8 +1,6 @@
 name: Build unsigned IPA
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 permissions:
   contents: write
 jobs:
@@ -13,28 +11,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npx cap add ios
-      - name: Set iOS App Icon
-        run: |
+      - run: |
+          set -exo pipefail
+          export LANG=en_US.UTF-8
+          npm install
+          npx cap add ios
           ICON_DIR="ios/App/App/Assets.xcassets/AppIcon.appiconset"
           if [ -d "$ICON_DIR" ]; then
             cp www/icon-1024.png "$ICON_DIR/AppIcon-512@2x.png"
           fi
-      - run: npx cap sync ios
-      - name: Build (no signing)
+          npx cap sync ios
+          cd ios/App && pod install
+      - name: Build unsigned .app and package .ipa
         run: |
+          set -exo pipefail
           cd ios/App
-          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
-          xcodebuild $TARGET -scheme App -configuration Release -sdk iphoneos \
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath ../../build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            DEVELOPMENT_TEAM="" \
             build
-      - name: Package IPA
-        run: |
+          cd ../..
+          APP_PATH=$(find build -maxdepth 5 -name "App.app" -type d | head -n 1)
+          test -n "$APP_PATH"
+          test -f "$APP_PATH/Info.plist"
+          rm -rf Payload OnThiA1-unsigned.ipa
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          cp -R "$APP_PATH" Payload/App.app
           zip -qr OnThiA1-unsigned.ipa Payload
           ls -lh OnThiA1-unsigned.ipa
       - uses: actions/upload-artifact@v4
