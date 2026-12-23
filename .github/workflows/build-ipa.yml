@@ -21,6 +21,7 @@ jobs:
             cp www/icon-1024.png "$ICON_DIR/AppIcon-512@2x.png"
           fi
           npx cap sync ios
+          sed -i "" "s/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual;/g" ios/App/App.xcodeproj/project.pbxproj
           cd ios/App && pod install
       - name: Build unsigned .app and package .ipa
         run: |
@@ -32,6 +33,7 @@ jobs:
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath ../../build \
+            CODE_SIGN_STYLE=Manual \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
