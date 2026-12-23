@@ -6,7 +6,7 @@
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
 header{background:var(--g);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5}
 header h1{margin:0 0 8px;font-size:18px}
-nav{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;padding:8px 12px;border-radius:20px;background:#ffffff26;color:#fff;font-size:14px;cursor:pointer}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;padding:8px 11px;border-radius:20px;background:#ffffff26;color:#fff;font-size:14px;cursor:pointer}
 nav button.on{background:#fff;color:var(--g);font-weight:700}
 main{max-width:860px;margin:auto;padding:12px}
 .card{background:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 4px #0001}
@@ -20,7 +20,7 @@ mark{background:#c8e6c9;padding:0 3px;border-radius:3px}em{color:#555}
 .pics img{width:100%;border-radius:8px;border:1px solid #ddd;display:block}.pics figcaption{font-size:12px;color:#555;text-align:center}
 input[type=text],input[type=number]{padding:9px 10px;border:1px solid #bbb;border-radius:8px;font-size:15px}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.filters button{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:16px;padding:5px 12px;cursor:pointer}.filters button.on{background:var(--g);color:#fff}
-.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:15px;margin:3px 3px 3px 0}.btn.o{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.r{background:var(--r)}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:15px;margin:3px 3px 3px 0}.btn.o{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.r{background:var(--r)}.btn.sm{padding:5px 10px;font-size:13px}
 .opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px;border:1px solid #bbb;background:#fff;border-radius:10px;font-size:16px;cursor:pointer}
 .opt.ok{background:#c8e6c9;border-color:#2e7d32}.opt.no{background:#ffcdd2;border-color:var(--r)}.opt.sel{background:#e3f2fd;border-color:#1565c0}
 .qimg{text-align:center}.qimg img{max-width:100%;max-height:340px;border-radius:8px;margin:6px 0;cursor:pointer}
@@ -30,6 +30,7 @@ input[type=text],input[type=number]{padding:9px 10px;border:1px solid #bbb;borde
 .grid button{padding:7px 0;border:1px solid #bbb;background:#fff;border-radius:7px;cursor:pointer;font-size:13px}.grid .d{background:#c8e6c9;border-color:#2e7d32}.grid .w{background:#ffcdd2;border-color:var(--r)}.grid .c{outline:2px solid #1565c0;font-weight:700}.grid .lt{border-bottom:3px solid var(--r)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .navrow{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.navrow .btn{flex:1;text-align:center}
+.witem{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid #eee}.witem:first-child{border-top:0}
 .hidden{display:none}.mini{font-size:13px;color:#555}
 #lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9}#lb img{max-width:96vw;max-height:96vh}
 .timer{position:sticky;top:88px;background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;z-index:4;box-shadow:0 1px 4px #0002;display:flex;justify-content:space-between}
@@ -37,13 +38,15 @@ input[type=text],input[type=number]{padding:9px 10px;border:1px solid #bbb;borde
 <header><h1>🏍️ Ôn thi lý thuyết A1 – 250 câu</h1>
 <nav id="nav">
   <button data-t="tips" class="on">📘 Mẹo</button>
-  <button data-t="all250">🔢 250 câu (1–250)</button>
+  <button data-t="all250">🔢 250 câu</button>
+  <button data-t="wrong" id="wtab">❌ Câu sai (0)</button>
   <button data-t="study">📚 Theo mục</button>
   <button data-t="exam">📝 Thi thử</button>
 </nav></header>
 <main>
 <section id="tips"><input id="q" type="text" placeholder="Tìm mẹo… (vd: đèn đỏ, cả, 50)" style="width:100%"><div class="filters" id="fl"></div><div id="tl"></div></section>
 <section id="all250" class="hidden"></section>
+<section id="wrong" class="hidden"></section>
 <section id="study" class="hidden"></section>
 <section id="exam" class="hidden"></section>
 </main>
@@ -215,20 +218,33 @@ const fmt=s=>s.replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>").replace(/\*(.+?)\*/g,
 const QS=Object.keys(BANK).map(Number).sort((a,b)=>a-b);
 const SECS=[["Khái niệm, hành vi cấm, hiệu lệnh",1,30],["Quy tắc giao thông",31,83],["Tuổi, GPLX, tốc độ, khu dân cư",84,100],["Văn hóa giao thông",101,110],["Kỹ thuật lái xe",111,125],["Biển cấm & tốc độ",126,155],["Biển báo nguy hiểm, nhường đường",156,179],["Biển hiệu lệnh, chỉ dẫn, biển phụ",180,215],["Sa hình",216,250]];
 let ST={};try{ST=JSON.parse(localStorage.getItem("a1st")||"{}")}catch(e){ST={}}
+let WR={};try{WR=JSON.parse(localStorage.getItem("a1wr")||"{}")}catch(e){WR={}}
+// Đồng bộ các câu đang có ST[n]===0 sang WR nếu chưa có
+QS.forEach(n=>{if(ST[n]===0&&!WR[n])WR[n]=1});
 let allIdx=1;try{const x=+localStorage.getItem("a1last");if(x>=1&&x<=250&&BANK[x])allIdx=x}catch(e){}
 let showGrid=false,revealMode=false;
-const save=()=>{try{localStorage.setItem("a1st",JSON.stringify(ST));localStorage.setItem("a1last",String(allIdx))}catch(e){}};
+const wrongList=()=>Object.keys(WR).map(Number).filter(n=>BANK[n]).sort((a,b)=>(WR[b]-WR[a])||(a-b));
+const updBadge=()=>{const c=wrongList().length;const el=$("#wtab");if(el)el.textContent=`❌ Câu sai (${c})`};
+const save=()=>{try{localStorage.setItem("a1st",JSON.stringify(ST));localStorage.setItem("a1wr",JSON.stringify(WR));localStorage.setItem("a1last",String(allIdx))}catch(e){}updBadge()};
+function markResult(n,ok,fromWrong=false){
+  ST[n]=ok?1:0;
+  if(!ok){WR[n]=(WR[n]||0)+1}
+  else if(fromWrong&&WR[n]){delete WR[n]}
+  save();
+}
 const say=m=>{const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:99";document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
 function lb(src){const l=$("#lb");l.querySelector("img").src=src;l.style.display="flex"}$("#lb").onclick=e=>e.currentTarget.style.display="none";
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 function show(t){
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==t));
-  ["tips","all250","study","exam"].forEach(s=>$("#"+s).classList.toggle("hidden",s!=t));
+  ["tips","all250","wrong","study","exam"].forEach(s=>$("#"+s).classList.toggle("hidden",s!=t));
   if(t=="all250")renderAll250();
+  if(t=="wrong")wrongHome();
   if(t=="study")studyHome();
   if(t=="exam"&&!EX)examHome();
   window.scrollTo(0,0);
 }
+updBadge();
 // ---- tips
 const EXTRA={"1.8":[233,234],"2.1a":[127,128,129,130],"2.1b":[126,127,128,129],"2.7":[139,140,141],"2.8":[127,128,129,130],"4.2":[194,195,196,197],"5.2":[216,223,235,244],"nham":[]};
 function pics(t){let ns=(EXTRA[t.id]||t.vd).filter(n=>QI[n]);
@@ -256,7 +272,7 @@ function renderAll250(){
   let done=revealMode;
   const tipsHtml=ts.length?ts.map(t=>`<div class="why" style="margin:6px 0"><b>Mẹo ${t.id}: ${t.t.replace(/^Mẹo [\d.]+ – /,'')}</b><br>${t.r.map(fmt).join("<br>")}<br><i>${t.why}</i></div>`).join(""):'<p class="mini">Câu này chưa gắn mẹo riêng — hãy nhớ đáp án đúng.</p>';
   el.innerHTML=`<div class="card">
-    <div class="row" style="justify-content:space-between"><b>📖 Học từ Câu 1 → 250</b><span class="mini">${td}/250 đúng · ${tw} sai</span></div>
+    <div class="row" style="justify-content:space-between"><b>📖 Học từ Câu 1 → 250</b><span class="mini">${td}/250 đúng · ${wrongList().length} câu sai đã lưu</span></div>
     <div class="bar" style="margin:6px 0 8px"><i style="width:${td/250*100}%"></i></div>
     <div class="row">
       <button class="btn o" onclick="showGrid=!showGrid;renderAll250()">${showGrid?'▲ Ẩn bảng 1–250':'📋 Bảng 1–250'}</button>
@@ -268,7 +284,7 @@ function renderAll250(){
     ${showGrid?`<div class="grid" style="margin-top:10px;max-height:260px;overflow-y:auto;padding:2px">${QS.map(m=>`<button class="${ST[m]===1?'d':ST[m]===0?'w':''} ${m==n?'c':''} ${BANK[m][3]?'lt':''}" onclick="openAll(${m})">${m}</button>`).join("")}</div><p class="mini" style="margin:6px 0 0">Xanh: đúng · Đỏ: sai · Gạch đỏ dưới: câu điểm liệt</p>`:''}
   </div>
   <div class="card">
-    <div class="mini">Câu ${n} / 250</div>
+    <div class="row" style="justify-content:space-between"><span class="mini">Câu ${n} / 250</span>${WR[n]?`<span class="badge l">Đã lưu sai (${WR[n]} lần)</span>`:''}</div>
     <h3 style="margin-top:6px">${liet?'<span class="badge l">ĐIỂM LIỆT</span>':''}Câu ${n}: ${q}</h3>
     ${QI[n]?`<div class="qimg"><img src="${QI[n]}" onclick="lb(this.src)"></div>`:''}
     ${o.map((x,i)=>`<button class="opt ${revealMode&&i==a?'ok':''}" data-i="${i}">${i+1}. ${x}</button>`).join("")}
@@ -284,22 +300,79 @@ function renderAll250(){
   el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     if(done)return;done=true;const i=+b.dataset.i;const all=el.querySelectorAll(".opt");
     all[a].classList.add("ok");if(i!=a)b.classList.add("no");
-    ST[n]=i==a?1:0;save();
-    $("#afb").innerHTML=(i==a?'<p><b style="color:#2e7d32">✔ Đúng!</b></p>':'<p><b style="color:#c62828">✘ Sai.</b> Đáp án đúng: '+(a+1)+'</p>')+tipsHtml;
+    markResult(n,i==a,false);
+    $("#afb").innerHTML=(i==a?'<p><b style="color:#2e7d32">✔ Đúng!</b></p>':'<p><b style="color:#c62828">✘ Sai — đã tự lưu vào mục Câu sai!</b> Đáp án đúng: '+(a+1)+'</p>')+tipsHtml;
+  });
+}
+// ---- dedicated wrong questions tab
+let wCur=null;
+function wrongHome(){
+  const ws=wrongList(),el=$("#wrong");
+  if(!ws.length){
+    el.innerHTML=`<div class="card"><h3>🎉 Chưa có câu sai nào!</h3><p class="mini">Mỗi khi bạn trả lời sai ở mục <b>250 câu</b>, <b>Theo mục</b> hoặc <b>Thi thử</b>, câu đó sẽ tự động lưu vào đây để bạn ôn lại.</p><button class="btn" onclick="show('all250')">🔢 Học 250 câu ngay</button></div>`;
+    return;
+  }
+  el.innerHTML=`<div class="card">
+    <h3>❌ Danh sách câu sai (${ws.length} câu)</h3>
+    <p class="mini">Khi bạn làm <b>đúng lại</b> trong chế độ ôn câu sai, câu đó sẽ tự động được gỡ khỏi danh sách.</p>
+    <div class="row">
+      <button class="btn r" onclick="startWrongReview()">▶ Ôn lại ${ws.length} câu sai</button>
+      <button class="btn o" onclick="for(const k in WR)delete WR[k];save();wrongHome();say('Đã xóa hết danh sách câu sai')">🗑️ Xóa hết</button>
+    </div>
+  </div>
+  <div class="card">${ws.map(n=>`<div class="witem">
+    <div style="flex:1;cursor:pointer" onclick="startWrongReview([${n}])">
+      <b>Câu ${n}</b> ${BANK[n][3]?'<span class="badge l">ĐIỂM LIỆT</span>':''}<span class="badge x">Sai ${WR[n]} lần</span>
+      <div class="mini" style="margin-top:3px;color:#222">${BANK[n][0]}</div>
+    </div>
+    <div><button class="btn sm" onclick="startWrongReview([${n}])">Ôn</button><button class="btn sm o" onclick="delete WR[${n}];save();wrongHome()">✕</button></div>
+  </div>`).join("")}</div>`;
+}
+function startWrongReview(custom){
+  const list=custom||wrongList();
+  if(!list.length){wrongHome();return}
+  wCur={list,i:0};
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t=="wrong"));
+  ["tips","all250","wrong","study","exam"].forEach(s=>$("#"+s).classList.toggle("hidden",s!="wrong"));
+  showWrongQ();
+}
+function showWrongQ(){
+  const el=$("#wrong"),n=wCur.list[wCur.i],[q,o,a,liet]=BANK[n],ts=tipsFor(n);
+  let done=false;
+  const tipsHtml=ts.length?ts.map(t=>`<div class="why" style="margin:6px 0"><b>Mẹo ${t.id}: ${t.t.replace(/^Mẹo [\d.]+ – /,'')}</b><br>${t.r.map(fmt).join("<br>")}<br><i>${t.why}</i></div>`).join(""):'<p class="mini">Câu này chưa gắn mẹo riêng — hãy ghi nhớ đáp án đúng.</p>';
+  el.innerHTML=`<div class="card">
+    <div class="mini"><a href="#" onclick="wrongHome();return false">◀ Danh sách câu sai</a> · Ôn câu sai ${wCur.i+1}/${wCur.list.length}</div>
+    <div class="bar" style="margin:6px 0"><i style="width:${(wCur.i+1)/wCur.list.length*100}%"></i></div>
+    <h3 style="margin-top:8px">${liet?'<span class="badge l">ĐIỂM LIỆT</span>':''}Câu ${n}: ${q}</h3>
+    ${QI[n]?`<div class="qimg"><img src="${QI[n]}" onclick="lb(this.src)"></div>`:''}
+    ${o.map((x,i)=>`<button class="opt" data-i="${i}">${i+1}. ${x}</button>`).join("")}
+    <div id="wfb"></div>
+    <div class="navrow">
+      <button class="btn o" id="wpv" ${wCur.i<=0?'disabled style="opacity:.4"':''}>◀ Trước</button>
+      <button class="btn" id="wnx">${wCur.i<wCur.list.length-1?'Câu tiếp ▶':'Hoàn thành ✔'}</button>
+    </div>
+  </div>`;
+  $("#wpv").onclick=()=>{if(wCur.i>0){wCur.i--;showWrongQ()}};
+  $("#wnx").onclick=()=>{if(wCur.i<wCur.list.length-1){wCur.i++;showWrongQ()}else wrongHome()};
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;const i=+b.dataset.i;const all=el.querySelectorAll(".opt");
+    all[a].classList.add("ok");if(i!=a)b.classList.add("no");
+    markResult(n,i==a,true);
+    $("#wfb").innerHTML=(i==a?'<p><b style="color:#2e7d32">✔ Đúng rồi — đã gỡ khỏi danh sách câu sai!</b></p>':'<p><b style="color:#c62828">✘ Vẫn sai — giữ lại để ôn tiếp.</b> Đáp án đúng: '+(a+1)+'</p>')+tipsHtml;
   });
 }
 // ---- study by topic
 let cur=null;
 function studyHome(){const [td,tw]=prog(1,250);
- $("#study").innerHTML=`<div class="card"><b>Tiến độ:</b> ${td}/${QS.length} câu đúng · ${tw} câu sai
+ $("#study").innerHTML=`<div class="card"><b>Tiến độ:</b> ${td}/${QS.length} câu đúng · ${wrongList().length} câu sai đã lưu
  <div class="bar" style="margin:8px 0"><i style="width:${td/QS.length*100}%"></i></div>
  <button class="btn" onclick="show('all250')">🔢 Học liền 1 → 250</button>
- <button class="btn r" onclick="startList(QS.filter(n=>ST[n]===0),'Ôn câu sai')">❌ Ôn câu sai (${tw})</button>
+ <button class="btn r" onclick="show('wrong')">❌ Ôn câu sai (${wrongList().length})</button>
  <button class="btn o" onclick="startList(QS.filter(n=>BANK[n][3]),'20 câu điểm liệt')">⚠️ 20 câu điểm liệt</button>
  <button class="btn o" onclick="for(const k in ST)delete ST[k];save();studyHome();say('Đã xóa tiến độ')">Xóa tiến độ</button></div>`+
  SECS.map((s,i)=>{const ns=QS.filter(n=>n>=s[1]&&n<=s[2]);const [d,w]=prog(s[1],s[2]);
  return `<div class="card sec" onclick="startList(QS.filter(n=>n>=${s[1]}&&n<=${s[2]}),'${s[0]}')"><div><b>${i+1}. ${s[0]}</b><br><small>Câu ${s[1]}–${s[2]} · ${ns.length} câu · ${d} đúng · ${w} sai</small></div><span class="btn">Học ▶</span></div>`}).join("")}
-function startList(list,title,i=0){if(!list.length){say("Không có câu nào.");return}cur={list,title,i};document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t=="study"));["tips","all250","study","exam"].forEach(s=>$("#"+s).classList.toggle("hidden",s!="study"));showQ()}
+function startList(list,title,i=0){if(!list.length){say("Không có câu nào.");return}cur={list,title,i};document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t=="study"));["tips","all250","wrong","study","exam"].forEach(s=>$("#"+s).classList.toggle("hidden",s!="study"));showQ()}
 function showQ(){const el=$("#study");const n=cur.list[cur.i];const [q,o,a,liet]=BANK[n];const ts=tipsFor(n);let done=false;
  el.innerHTML=`<div class="card"><div class="mini"><a href="#" onclick="studyHome();return false">◀ Danh sách mục</a> · ${cur.title} · ${cur.i+1}/${cur.list.length}</div>
  <div class="bar"><i style="width:${(cur.i+1)/cur.list.length*100}%"></i></div>
@@ -309,8 +382,8 @@ function showQ(){const el=$("#study");const n=cur.list[cur.i];const [q,o,a,liet]
  <div class="navrow"><button class="btn o" id="pv">◀ Trước</button><button class="btn" id="nx">Sau ▶</button></div></div>`;
  $("#pv").onclick=()=>{if(cur.i>0){cur.i--;showQ()}};$("#nx").onclick=()=>{if(cur.i<cur.list.length-1){cur.i++;showQ()}else studyHome()};
  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;done=true;const i=+b.dataset.i;const all=el.querySelectorAll(".opt");all[a].classList.add("ok");
-  if(i!=a)b.classList.add("no");ST[n]=i==a?1:0;save();
-  $("#fb").innerHTML=(i==a?'<p><b style="color:#2e7d32">✔ Đúng!</b></p>':'<p><b style="color:#c62828">✘ Sai.</b> Đáp án đúng: '+(a+1)+'</p>')+
+  if(i!=a)b.classList.add("no");markResult(n,i==a,false);
+  $("#fb").innerHTML=(i==a?'<p><b style="color:#2e7d32">✔ Đúng!</b></p>':'<p><b style="color:#c62828">✘ Sai — đã lưu vào mục Câu sai!</b> Đáp án đúng: '+(a+1)+'</p>')+
    (ts.length?ts.map(t=>`<div class="why" style="margin:6px 0"><b>Mẹo ${t.id}: ${t.t.replace(/^Mẹo [\d.]+ – /,'')}</b><br>${t.r.map(fmt).join("<br>")}<br><i>${t.why}</i></div>`).join(""):'<p class="mini">Câu này chưa gắn mẹo riêng — hãy đọc kỹ đáp án đúng.</p>')})}
 // ---- exam
 let EX=null,timer=null;
@@ -332,9 +405,10 @@ function examQ(){const n=EX.list[EX.i];const [q,o,a,liet]=BANK[n];
  document.querySelectorAll("#exam .opt").forEach(b=>b.onclick=()=>{EX.ans[n]=+b.dataset.i;examQ()});
  $("#pv").onclick=()=>{if(EX.i>0){EX.i--;examQ()}};$("#nx").onclick=()=>{if(EX.i<24){EX.i++;examQ()}}}
 function finishExam(){clearInterval(timer);let ok=0,lietSai=false;const wrong=[];
- EX.list.forEach(n=>{const r=EX.ans[n]===BANK[n][2];if(r)ok++;else{wrong.push(n);if(BANK[n][3])lietSai=true}ST[n]=r?1:0});save();
+ EX.list.forEach(n=>{const r=EX.ans[n]===BANK[n][2];if(r)ok++;else{wrong.push(n);if(BANK[n][3])lietSai=true}markResult(n,r,false)});
  const A1=ok>=21&&!lietSai,A=ok>=23&&!lietSai;
  $("#exam").innerHTML=`<div class="card"><h3>Kết quả: ${ok}/25</h3><p>Hạng A1: <b style="color:${A1?'#2e7d32':'#c62828'}">${A1?'ĐẠT':'TRƯỢT'}</b> · Hạng A: <b style="color:${A?'#2e7d32':'#c62828'}">${A?'ĐẠT':'TRƯỢT'}</b>${lietSai?'<br><b style="color:#c62828">⚠️ Sai câu điểm liệt!</b>':''}</p>
+ <p class="mini">${wrong.length?`Đã tự động lưu ${wrong.length} câu sai vào tab ❌ Câu sai.`:'Tuyệt vời, không sai câu nào!'}</p>
  <button class="btn" onclick="startExam()">Thi lại (đề mới)</button><button class="btn o" onclick="examHome()">Về trang thi</button>
- ${wrong.length?`<button class="btn r" onclick="startList([${wrong}],'Câu sai bài thi')">Xem lại ${wrong.length} câu sai</button>`:''}</div>`}
+ ${wrong.length?`<button class="btn r" onclick="startWrongReview([${wrong}])">Ôn ngay ${wrong.length} câu sai</button>`:''}</div>`}
 </script></body></html>
