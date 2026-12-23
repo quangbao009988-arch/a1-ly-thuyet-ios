@@ -1,0 +1,6 @@
+{
+  "appId": "com.a1.lythuyet",
+  "appName": "On thi A1",
+  "webDir": "www",
+  "ios": { "contentInset": "always" }
+}

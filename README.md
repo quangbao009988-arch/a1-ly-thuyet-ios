@@ -1,2 +1,3 @@
-# a1-ly-thuyet-ios
-Ôn thi lý thuyết A1 – 250 câu + mẹo (build IPA qua GitHub Actions)
+# Ôn thi lý thuyết A1 – 250 câu + mẹo
+- `www/index.html`: web app (offline, 1 file).
+- Actions → **Build unsigned IPA** → tải artifact `OnThiA1-unsigned-ipa`, rồi ký bằng Sideloadly / AltStore / TrollStore / Feather.
