@@ -1,0 +1,12 @@
+{
+  "name": "Ôn thi lý thuyết A1 - 250 câu",
+  "short_name": "Ôn thi A1",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#0f6b3a",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-1024.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
+}
