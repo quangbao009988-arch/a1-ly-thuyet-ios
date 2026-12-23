@@ -261,6 +261,7 @@ const TIPS = [
     id:"15", p:"Trang 04", g:"Chữ & Luật (Tr.01–04)",
     t:"Khu dân cư",
     vd:[94,95,96,97],
+    sfigs:[["R.420","Trong khu đông dân cư"],["R.421","Ngoài khu đông dân cư"]],
     r:[
       '**Trong khu vực đông dân cư** *(VD: 94, 95)*: Đường 1 chiều => **Chọn 1 (tốc độ tối đa 60km/h)** · Đường 2 chiều => **Chọn 2 (tốc độ tối đa 50km/h)**',
       '**Ngoài khu vực đông dân cư** => **Luôn chọn đáp án 3** *(VD: 96, 97)*'
@@ -614,6 +615,7 @@ const TIPS = [
     id:"44", p:"Trang 12", g:"Sa hình (Tr.10–12)",
     t:"Thấy hình chọn ngay",
     vd:[220,237,224,242,250],
+    qfigs:[[220,"Xe ưu tiên (220) => Chọn 2"],[224,"Vòng xoay (224) => Chọn 3"],[250,"Giảm tốc độ (250) => Chọn hết"],[242,"Xi nhan (242) => Chọn 4"]],
     box:[
       "Xe ưu tiên => **Chọn 2**",
       "Vòng xoay => **Chọn 3**",
@@ -624,31 +626,9 @@ const TIPS = [
     why:"Thứ tự ưu tiên thực tế: Xe ưu tiên (cứu hỏa, quân sự, công an, cứu thương) luôn đi trước; vào vòng xoay nhường bên trái; gặp xe lớn rẽ phải thì giảm tốc độ nhường; xe bật xi-nhan sai hướng là vi phạm."
   },
 
-  // ===== SLIDE BỔ SUNG TỪ ẢNH BẠN GỬI =====
+  // ===== SLIDE BỔ SUNG (chỉ giữ 2 mẹo mới không trùng với 44 mẹo sách) =====
   {
-    id:"1.8", p:"Slide 1.8", g:"Slide bổ sung",
-    t:"Mẹo câu hỏi có liên quan đến Cảnh Sát Giao Thông",
-    vd:[29,30,233,234],
-    r:[
-      '**Câu hỏi phần chữ:** CSGT giơ 1 tay → **CHỌN ĐÁP ÁN 3** · CSGT giơ 2 tay → **CHỌN ĐÁP ÁN 4**',
-      '**Câu hỏi sa hình:** Thấy hình CSGT thì **chọn luôn đáp án 3** *(không quan tâm CSGT giơ mấy tay)*.'
-    ],
-    why:"Tóm tắt nhanh phần chữ và sa hình có CSGT."
-  },
-  {
-    id:"2.1a", p:"Slide 2.1 & 2.8", g:"Slide bổ sung",
-    t:"Mẹo khi gặp biển cấm mô tô và ô tô đi chung",
-    vd:[127,128,129,130],
-    sfigs:[["P.104","Cấm mô tô"],["P.103a","Cấm ô tô"]],
-    r:[
-      'Đề có từ **“CẤM”** → **CHỌN 1**',
-      'Đề có từ **“ĐƯỢC”** → **CHỌN 3**',
-      'Nhớ nhanh: **CẤM 1 - ĐƯỢC 3**'
-    ],
-    why:"Cùng quy tắc với Mẹo 18 trong sách."
-  },
-  {
-    id:"2.1b", p:"Slide 2.1", g:"Slide bổ sung",
+    id:"2.1", p:"Slide bổ sung", g:"Slide bổ sung",
     t:'Quy luật cấm "nhỏ" - cấm "lớn"',
     vd:[126,127,128,129],
     sfigs:[["P.103a","Cấm ô tô"],["P.106a","Cấm xe tải"],["P.109","Cấm máy kéo"],["P.108","Cấm xe kéo rơ moóc"]],
@@ -657,44 +637,10 @@ const TIPS = [
       '❌ Cấm xe **“lớn”** thì không cấm xe **“nhỏ”**',
       'Thứ tự cấm xe từ nhỏ đến lớn: **Cấm ô tô → Cấm xe tải → Cấm máy kéo → Cấm xe kéo rơ moóc**'
     ],
-    why:"Cấm loại đứng trước sẽ cấm luôn các loại đứng sau; chiều ngược lại không cấm."
+    why:"Ví dụ: biển cấm ô tô sẽ cấm luôn xe tải, máy kéo, rơ-moóc; nhưng biển cấm máy kéo thì ô tô và xe tải vẫn được đi."
   },
   {
-    id:"2.7", p:"Slide 2.7", g:"Slide bổ sung",
-    t:"Mẹo khi gặp biển có dạng dấu trừ",
-    vd:[139,140,141],
-    sfigs:[["P.102","Dạng dấu trừ"]],
-    r:[
-      'Ưu tiên chọn **“VÀ”**',
-      'Không có “VÀ” → **CHỌN 2**'
-    ],
-    why:"Cùng quy tắc với Mẹo 22 trong sách."
-  },
-  {
-    id:"4.2", p:"Slide 4.2", g:"Slide bổ sung",
-    t:"Mẹo biển báo số 50 vòng tròn xanh",
-    vd:[194,195,196,197],
-    sfigs:[["DP.134","Biển 1"],["DP.135","Biển 2"],["R.307","Biển 3"]],
-    r:[
-      'Đáp án có từ **“VÀ”** → **CHỌN “VÀ”**',
-      'Đáp án không có “VÀ” → **Tối đa 50 · Tối thiểu 60**',
-      'Hết mọi lệnh cấm → **CHỌN 2**'
-    ],
-    why:"Cùng nhóm biển hết hạn chế ở Mẹo 34 trong sách."
-  },
-  {
-    id:"5.2", p:"Slide 5.2", g:"Slide bổ sung",
-    t:"Mẹo câu hỏi mà hình có nhiều mũi tên chỉ nhiều hướng đi",
-    vd:[216,223,235,244,245],
-    r:[
-      'Đề hỏi **“VI PHẠM”** → **CHỌN CÂU KHÔNG CÓ XE CON**',
-      'Đề hỏi **“CHẤP HÀNH”** → **CHỌN 2**',
-      '**Ngoại trừ câu 486 (bộ 600 câu) chọn 3**'
-    ],
-    why:"Áp dụng cho nhóm sa hình có nhiều mũi tên hướng đi."
-  },
-  {
-    id:"nham", p:"Slide hay nhầm", g:"Slide bổ sung",
+    id:"nham", p:"Slide bổ sung", g:"Slide bổ sung",
     t:"Các cặp biển giống nhau hay nhầm",
     vd:[],
     sfigs:[["P.104","Xe mô tô"],["P.111a","Xe gắn máy"],["P.107a","Xe khách"],["P.103a","Xe ô tô"]],
@@ -703,7 +649,7 @@ const TIPS = [
       '**Xe bus** ≠ **Xe khách**',
       '**Xe ô tô** ≠ **Xe con**'
     ],
-    why:"Phân biệt kỹ hình vẽ để không chọn nhầm giữa 3 cặp xe này."
+    why:"Nhìn kỹ hình vẽ: mô tô có người ngồi (>50cc) khác xe gắn máy (<50cc); xe buýt/ô tô nhìn thẳng phía trước khác xe khách/xe con nhìn ngang."
   }
 ];
 </script>
