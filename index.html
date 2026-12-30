@@ -135,16 +135,18 @@ const TIPS = [
   },
   {
     id:"4", p:"Trang 01", g:"Chữ & Luật (Tr.01–04)",
-    t:"Các hành vi bị nghiêm cấm, không được phép",
-    vd:[14,22,25,43],
+    t:"Học hiểu về các hành vi “bị nghiêm cấm, không được phép” khi tham gia giao thông",
+    vd:[14,22,25,43,44,50,51],
     box:[
       "Rải vật sắc nhọn *(VD: 14)*",
-      "Lạng lách, đánh võng *(VD: 25)*",
       "Cải tạo trái phép *(VD: 22)*",
-      "Sử dụng điện thoại *(VD: 43)*"
+      "Lạng lách, đánh võng *(VD: 25)*",
+      "Sử dụng điện thoại *(VD: 43)*",
+      "Trên cầu hẹp 1 làn xe *(VD: 44)*",
+      "Buông cả hai tay *(VD: 50, 51)*"
     ],
     r:[],
-    why:"Gặp 1 trong 4 hành vi này trong đáp án khi đề hỏi hành vi bị cấm thì chọn ngay."
+    why:"Gặp 1 trong 6 hành vi này trong đáp án khi đề hỏi hành vi bị nghiêm cấm / không được phép thì chọn ngay (đã đối chiếu đúng 100% các câu 14, 22, 25, 43, 44, 50, 51)."
   },
   {
     id:"5", p:"Trang 01", g:"Chữ & Luật (Tr.01–04)",
@@ -209,12 +211,12 @@ const TIPS = [
     id:"8", p:"Trang 02", g:"Chữ & Luật (Tr.01–04)",
     t:"Khi thấy chú cảnh sát giao thông",
     vd:[29,30,233,234],
-    qfigs:[[30,"Giơ 1 tay → Chọn đáp án 3"],[29,"Giơ 2 tay → Chọn đáp án 4"],[233,"Sa hình gặp CSGT → Chọn 3"],[234,"Sa hình gặp CSGT → Chọn 3"]],
+    qfigs:[[29,"Nhìn trực diện (giơ 2 tay) → Chọn 4"],[30,"Không thấy mặt / giơ 1 tay → Chọn 3"],[233,"Sa hình gặp CSGT → Chọn 3"],[234,"Sa hình gặp CSGT → Chọn 3"]],
     r:[
-      'Câu hỏi phần chữ *(VD: 29, 30)*: **- Giơ 2 tay chọn đáp án 4** · **- Giơ 1 tay chọn đáp án 3**',
-      'Sa hình gặp CSGT tự tin **chọn đáp án 3** *(VD: 233, 234)*'
+      'Thấy chú CSGT **nhìn trực diện vào bức ảnh** (giơ 2 tay) => **Chọn 4** *(VD: 29)*',
+      'Còn lại **không nhìn thấy mặt** (giơ 1 tay / sa hình gặp CSGT) => **Chọn 3** *(VD: 30, 233, 234)*'
     ],
-    why:"Hãy hình dung đứng trước mặt CSGT: giơ 1 tay thẳng đứng = báo tất cả dừng lại (đáp án 3); dang 2 tay ngang = chắn phía trước và sau lưng, chỉ xe bên trái/phải được đi (đáp án 4). Còn trong sa hình có CSGT thì luôn chọn đáp án 3."
+    why:"Nhìn nhanh theo ảnh: chỉ Câu 29 thấy chú CSGT nhìn trực diện (dang 2 tay ngang) → Chọn 4; toàn bộ các câu còn lại (Câu 30 giơ 1 tay & sa hình Câu 233, 234) đều chọn đáp án 3."
   },
 
   // ===== TRANG 03 =====
@@ -281,15 +283,16 @@ const TIPS = [
   },
   {
     id:"14", p:"Trang 04", g:"Chữ & Luật (Tr.01–04)",
-    t:"Hỏi về GPLX",
+    t:"Trên câu hỏi có GPLX",
     vd:[86,87,88,89,91,92],
     r:[
-      'GPLX hạng A1, A được phép => **Điều khiển xe 2 bánh**',
-      'GPLX hạng A1 không được => **Điều khiển xe 3 bánh**',
-      'Người lái xe => **Phải đủ tuổi, sức khỏe theo quy định** *(VD: 89)*',
-      'Trừ điểm GPLX => **Tự tin chọn 2**'
+      'A1 **không được** => **Chọn 2** *(Xe mô tô 3 bánh — VD: 86)*',
+      'A1 **được** => **Chọn 1** *(Xe mô tô 2 bánh ≤125cm³ / ≤11kW — VD: 87)*',
+      'A **được** => **Chọn 3** *(Cả hai ý trên — VD: 88)*',
+      'Hỏi bị **trừ điểm GPLX** => **luôn chọn 2** *(VD: 91, 92)*',
+      'Người lái xe => **Phải đủ tuổi, sức khỏe theo quy định** *(VD: 89)*'
     ],
-    why:"Hạng A1 chỉ lái xe mô tô 2 bánh theo dung tích/công suất quy định, không lái xe 3 bánh."
+    why:"Đã đối chiếu đúng 100% các câu 86 (ĐA 2), 87 (ĐA 1), 88 (ĐA 3), 89 (ĐA 1), 91 (ĐA 2) và 92 (ĐA 2) trong bộ 250 câu."
   },
   {
     id:"15", p:"Trang 04", g:"Chữ & Luật (Tr.01–04)",
@@ -331,7 +334,7 @@ const TIPS = [
   // ===== TRANG 05 =====
   {
     id:"18", p:"Trang 05", g:"Biển báo (Tr.05–10)",
-    t:"Khi gặp biển cấm mô tô và cấm ô tô đi chung",
+    t:"Khi gặp biển báo cấm mô tô và cấm ô tô (xe con) đi chung",
     vd:[127,128,129,130],
     sfigs:[["P.104","Biển 1"],["P.103a","Biển 2"]],
     r:[
